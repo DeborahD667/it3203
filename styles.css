@@ -1,52 +1,82 @@
-/* Shared page layout and navigation. */
-body {
-  margin: 0;
-  color: #222;
-  background: #fff;
-  font: 16px/1.5 Arial, sans-serif;
-}
-.site-header, footer {
-  padding: 14px 20px;
-  background: #f4f4f4;
-}
-.site-header { border-bottom: 1px solid #ddd; }
-.site-title { margin: 0 0 8px; font-size: 21px; font-weight: bold; }
-nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-a { color: #164e80; }
-a[aria-current="page"] { font-weight: bold; }
-:focus-visible { outline: 2px solid #164e80; outline-offset: 3px; }
-#main { max-width: 760px; margin: 24px auto; padding: 0 20px; }
-h1 { font-size: 28px; margin-top: 0; }
-h2 { font-size: 21px; }
-section, aside { margin: 22px 0; }
-li { margin-bottom: 6px; }
+/* One shared stylesheet. Narrow screens use the base single-column layout. */
+:root { color-scheme: light; --ink: #222; --link: #164e80; --paper: #fff; --soft: #f4f4f4; --line: #c7c7c7; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 Arial, sans-serif; }
+[hidden] { display: none !important; }
+.site-header, footer { padding: 1rem; background: var(--soft); }
+.site-header { border-bottom: 1px solid var(--line); }
+.site-title { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: bold; }
+/* All links remain usable when JavaScript is disabled. */
+nav { display: flex; flex-direction: column; gap: .25rem; }
+nav a { display: flex; align-items: center; min-height: 44px; padding: .45rem .65rem; border-radius: .2rem; }
+nav a:hover, nav a[aria-current="page"] { background: #e0e9f1; }
+nav a[aria-current="page"] { font-weight: bold; }
+a { color: var(--link); text-underline-offset: .16em; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+#main { width: 100%; max-width: 64rem; margin: 1.5rem auto 2.5rem; padding: 0 1rem; overflow-wrap: break-word; }
+#main:focus { outline: none; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.75rem; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+section, aside { margin: 1.5rem 0; }
+p, ul, ol, dl { margin-top: .75rem; }
+li { margin-bottom: .5rem; }
+ul, ol { padding-left: 1.5rem; }
+/* Images keep their proportions and never exceed the available column width. */
 img { display: block; max-width: 100%; height: auto; }
-figure { margin: 16px 0; }
-figcaption, .source-note, footer { font-size: 14px; }
-footer p { margin: 4px 0; }
-.table-container, pre { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
-th, pre, .note { background: #f4f4f4; }
-pre, .note { padding: 10px; }
+figure { margin: 1rem 0; }
+figcaption, .source-note, footer, .table-help { font-size: .9rem; }
+figcaption, .source-note { color: #444; }
+footer p { max-width: 62rem; margin: .25rem auto; }
+/* Wide tables scroll inside their own labelled, keyboard-focusable region. */
+.table-container { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); }
+table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+caption { text-align: left; padding: .75rem; font-weight: bold; }
+th, td { border: 1px solid var(--line); padding: .65rem; text-align: left; vertical-align: top; }
+thead th, pre, .note { background: var(--soft); }
+th[scope="row"] { font-weight: bold; }
+pre { max-width: 100%; overflow-x: auto; padding: .8rem; font-size: .95rem; }
+.note { padding: 1rem; border-left: 4px solid var(--link); }
 dt { font-weight: bold; }
-dd { margin: 0 0 10px 16px; }
-.skip-link { position: absolute; top: -60px; left: 10px; background: white; }
-.skip-link:focus { top: 8px; }
-
-/* Quiz uses plain question groups and standard form controls. */
-.quiz-page fieldset {
-  min-width: 0;
-  margin: 0 0 12px;
-  padding: 8px 0 12px;
-  border: 0;
-  border-bottom: 1px solid #ddd;
-}
+dd { margin: 0 0 .8rem 1rem; }
+.skip-link { position: absolute; top: -6rem; left: 1rem; padding: .65rem; background: white; z-index: 10; }
+.skip-link:focus { top: .5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button, input { font: inherit; }
+button { min-height: 44px; padding: .6rem 1rem; border: 1px solid #777; border-radius: .2rem; color: var(--ink); background: #eee; cursor: pointer; }
+button:hover { background: #dfe8f0; }
+.menu-toggle { margin-bottom: .5rem; width: 100%; text-align: left; }
+/* Quiz controls wrap naturally, use 16px text, and offer large touch labels. */
+.quiz-page { max-width: 52rem !important; }
+.quiz-page fieldset { min-width: 0; margin: 0 0 1.25rem; padding: .75rem 0 1.25rem; border: 0; border-bottom: 1px solid var(--line); }
 .quiz-page legend, #score { font-weight: bold; }
-.quiz-page label { display: block; margin: 4px 0; }
-.quiz-page button, .quiz-page input { font: inherit; }
-.quiz-page button { padding: 5px 10px; }
-.quiz-page input[type="text"] { box-sizing: border-box; max-width: 100%; padding: 4px; }
-.quiz-timer { font-variant-numeric: tabular-nums; }
+.quiz-page legend { max-width: 100%; padding: 0; }
+.quiz-page label { display: flex; align-items: flex-start; gap: .65rem; min-height: 44px; padding: .65rem; margin: .3rem 0; background: #f7f7f7; cursor: pointer; }
+.quiz-page label:focus-within { background: #e8f0f7; }
+.quiz-page label.text-answer { display: block; cursor: auto; background: none; padding-left: 0; }
+.quiz-page input[type="text"] { display: block; width: 100%; max-width: 32rem; min-height: 44px; margin-top: .4rem; padding: .65rem; border: 1px solid #777; border-radius: .2rem; font-size: 1rem; }
+.quiz-page input[type="radio"], .quiz-page input[type="checkbox"] { flex: 0 0 auto; width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: var(--link); }
+.quiz-actions { display: flex; flex-direction: column; gap: .75rem; }
+.quiz-page > button, #try-again { width: 100%; }
+.quiz-timer { font-variant-numeric: tabular-nums; font-weight: bold; }
 .quiz-correct { color: #176037; }
 .quiz-incorrect { color: #9c2525; }
+#feedback li { margin-bottom: 1.25rem; }
+/* Tablet and wider: wrapping horizontal menu and side-by-side quiz actions. */
+@media (min-width: 40rem) {
+  .site-header, footer { padding: 1.25rem 2rem; }
+  #main { padding: 0 2rem; }
+  nav { flex-direction: row; flex-wrap: wrap; gap: .25rem .6rem; }
+  .menu-toggle { display: none; }
+  h1 { font-size: 2rem; }
+  .quiz-actions { flex-direction: row; flex-wrap: wrap; }
+  .quiz-page > button, #try-again { width: auto; }
+}
+/* Desktop: only the home introduction uses two columns; articles stay readable. */
+@media (min-width: 64rem) {
+  .site-header { padding-inline: max(2rem, calc((100% - 60rem) / 2)); }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; }
+  .intro-grid > * { min-width: 0; }
+  h1 { font-size: 2.2rem; }
+}
